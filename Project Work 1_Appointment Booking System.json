@@ -1,0 +1,204 @@
+{
+  "name": "Project Work 1:Appointment Booking System",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Appointment Booking Form",
+        "formDescription": "Please fill out the form below to book your appointment. Enter your name, email, phone number, and preferred appointment slot. We will send you a confirmation email once your appointment is booked.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldName": "1"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "fieldName": "2"
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "fieldName": "3"
+            },
+            {
+              "fieldLabel": "Appointment Slot",
+              "fieldName": "4"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d94f4ec0-b2af-4c7f-aa59-c68e476da459",
+      "name": "On form submission",
+      "webhookId": "7aa77fdf-a872-4e11-82f4-cfaa8fc64344"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EEB0Bhtz4IngtgS4gs4EDmGK95hieZymzUcOmI6p1Sc/edit?usp=drive_link",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "1",
+              "displayName": "1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "2",
+              "displayName": "2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "3",
+              "displayName": "3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "4",
+              "displayName": "4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "09ebb0d7-725d-4665-be47-dc83687c18fb",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DWZmucuGsCjGSYuC",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['2'] }}",
+        "subject": "Appointment Confirmation",
+        "emailType": "text",
+        "message": "=Hello {{ $json['1'] }} ,  Your appointment has been booked successfully.  Appointment Slot:{{ $json['4'] }}   Thank you for booking with us.  Regards, Appointment Booking Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "375351eb-c223-41a8-a035-b5b142650e3d",
+      "name": "Send a message",
+      "webhookId": "9a10a20e-fc77-4224-801f-a1fe94cad16f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WRwiNJzP3qRyLmbl",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "494f79f3-8db3-43fb-85b7-a920954825c2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "009554631262ec2a6697f013bb84bdcc087c23f982c101c99f40a199877cd36b"
+  },
+  "nodeGroups": [],
+  "id": "T9gvr5hAqiyaav8X",
+  "tags": []
+}

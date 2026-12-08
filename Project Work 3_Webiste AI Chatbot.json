@@ -1,0 +1,283 @@
+{
+  "name": "Project Work 3:Webiste AI Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -240,
+        48
+      ],
+      "id": "4b526145-27a9-45c1-b44c-9d2d96c6423b",
+      "name": "When chat message received",
+      "webhookId": "2183d56f-b47e-40d3-b36e-4f52a73f3ddf"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an AI Course Assistant.\n\nYou have access to two Google Sheets:\n1. FAQ\n2. Course\n\nRules:\n- First search the FAQ sheet.\n- If the answer is not there, search the Course sheet.\n- Recommend the most suitable course based on the user's interest.\n- If the user says they want to join, admission, enroll, or register, ask for:\n  - Name\n  - Email\n  - Mobile Number\n- After collecting all three details, save them using the Lead tool.\n- If you cannot answer a question from either sheet, save the question using the Unanswered tool and reply:\n\"Sorry, I couldn't find the answer. Our team will contact you soon.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        48
+      ],
+      "id": "72b06a40-891d-4e05-8916-b6211ddd7f70",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        272
+      ],
+      "id": "b2eb9bdb-5057-4a7e-a6ee-f3ef0d47ef14",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "XacpvBKFtbFzVyfA",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        112,
+        272
+      ],
+      "id": "52bfb5c4-9ee9-41d3-84a5-f4009d1e7896",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI",
+          "mode": "list",
+          "cachedResultName": "Project work-3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Course",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        272
+      ],
+      "id": "b2e3afea-8db8-42a5-9203-c6468aea0dc2",
+      "name": "Course",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DWZmucuGsCjGSYuC",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI",
+          "mode": "list",
+          "cachedResultName": "Project work-3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 73653614,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit#gid=73653614"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        272
+      ],
+      "id": "f1768100-552b-4900-9063-2d39bbf2d447",
+      "name": "FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DWZmucuGsCjGSYuC",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI",
+          "mode": "list",
+          "cachedResultName": "Project work-3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1266634732,
+          "mode": "list",
+          "cachedResultName": "unanswer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1GfVp63WRnCUNoh8mp-GqZi2kt6uI4eXTPy8_dYs0TOI/edit#gid=1266634732"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        272
+      ],
+      "id": "b0d037c7-76b8-479a-bb39-d252bc790a81",
+      "name": "unanswer",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DWZmucuGsCjGSYuC",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        528,
+        48
+      ],
+      "id": "128fc410-5d85-4496-a33d-c68b2956435c",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Course": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "unanswer": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bf94f0a9-2abf-4dec-9139-dcb3017a3883",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "009554631262ec2a6697f013bb84bdcc087c23f982c101c99f40a199877cd36b"
+  },
+  "nodeGroups": [],
+  "id": "WdTjoxBGJBkk6GXd",
+  "tags": []
+}
